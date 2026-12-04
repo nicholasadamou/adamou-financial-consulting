@@ -1,5 +1,8 @@
 # Financial tools
 
+Use the calculators for a first look at your numbers. In coaching sessions, Matt
+can help you build a more detailed plan based on your expenses and goals.
+
 Open `/tools/` and select **Your calculator** to browse the searchable tool library. Replace the example values with your own
 estimates. Results update immediately; **Reset example** restores the defaults.
 Choose a country and currency to change units and result formatting. This does

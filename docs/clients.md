@@ -1,8 +1,9 @@
 # For clients
 
 Afin is Adamou Financial Consulting, Matt Adamou’s financial coaching practice.
-Matt helps individuals, couples, and small businesses with personalized budgets,
-debt payoff plans, and financial goals.
+Matt works with individuals, couples, and small businesses. Budgeting, debt
+payoff, and financial goals are examples of what you can work on together.
+Your needs shape the focus of coaching.
 
 ## Explore Afin
 
