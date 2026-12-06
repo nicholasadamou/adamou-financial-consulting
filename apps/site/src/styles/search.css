@@ -312,14 +312,13 @@ dialog::backdrop {
     display: none;
   }
   /* One gap between nav links and the controls beside them. */
-  .header-inner,
-  .desktop-nav {
-    gap: 22px;
+  .header-inner {
+    --header-gap: 22px;
   }
 }
 @media (max-width: 900px) {
   .header-inner {
-    gap: 16px;
+    --header-gap: 16px;
   }
   .mobile-menu-trigger {
     display: inline-flex;

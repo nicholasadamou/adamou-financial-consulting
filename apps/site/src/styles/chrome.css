@@ -187,7 +187,6 @@ html {
 }
 @media (max-width: 900px) {
   .header-inner {
-    --header-gap: 12px;
     min-height: 80px;
   }
   .logo img {
