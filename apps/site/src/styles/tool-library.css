@@ -25,6 +25,7 @@
 }
 .library-categories button {
   padding: 12px 18px;
+  font-size: 14px;
   min-height: 44px;
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -91,11 +92,21 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 .library-card-top .card-icon,
 .library-card-top .micro {
   margin: 0;
+}
+/* The category reads as a label, in the same style as section eyebrows. */
+.library-card-top .micro {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.micro.library-count {
+  font-size: 14px;
 }
 .library-card-top .card-icon {
   flex-shrink: 0;
@@ -104,7 +115,7 @@
 }
 .calculator-library h3 {
   font-size: 22px;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 .calculator-library p {
   font-size: 14px;
@@ -137,6 +148,5 @@
   }
   .library-categories button {
     padding-inline: 14px;
-    font-size: 13px;
   }
 }

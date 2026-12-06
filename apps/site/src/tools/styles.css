@@ -109,6 +109,7 @@
 }
 .reset-tool {
   display: block;
+  min-height: 24px;
   border: 0;
   border-bottom: 1px solid var(--sage);
   background: transparent;
@@ -124,6 +125,16 @@
 }
 .tool-method summary {
   cursor: pointer;
+  width: fit-content;
+  padding-block: 3px;
+}
+@media (max-width: 900px) {
+  .tool-method summary {
+    padding-block: 13px;
+  }
+  .reset-tool {
+    min-height: 44px;
+  }
 }
 .tool-method p {
   font-size: 14px;
@@ -258,9 +269,8 @@
 }
 .preparation li > span {
   color: var(--muted);
-  font:
-    24px Georgia,
-    serif;
+  font-size: 15px;
+  font-weight: 600;
 }
 .preparation li p {
   margin: 0;
