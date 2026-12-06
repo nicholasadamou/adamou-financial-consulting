@@ -66,13 +66,23 @@ test("reduced motion confirms success without animation", async ({ page }) => {
 test("submit locks only while the inquiry is sending", async ({ page }) => {
   let release!: () => void;
   const held = new Promise<void>((resolve) => (release = resolve));
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().startsWith("https://formspree.io/"))
+      posts.push(request.method());
+  });
   await completeForm(page, 200, held);
   const submit = page.locator("#submit");
   await expect(submit).toBeDisabled();
   await expect(submit).toHaveAttribute("aria-busy", "true");
   await expect(submit).toHaveText("Sending…");
+  // A second submission while sending is ignored, not sent twice.
+  await page
+    .locator("#intake")
+    .evaluate((form: HTMLFormElement) => form.requestSubmit());
   release();
   await expect(page.getByRole("status")).toContainText("Your inquiry was sent");
+  expect(posts).toEqual(["POST"]);
   await expect(submit).toBeEnabled();
   await expect(submit).toHaveAttribute("aria-busy", "false");
 });

@@ -212,7 +212,9 @@ import SelectField from "../components/SelectField.astro";
         </span>
       </label>
       <p id="delivery-note" class="micro"></p>
-      <button class="button" type="submit" id="submit">
+      <!-- Disabled until the script handles submission, so a page without it
+           never sends the answers as a GET request in the URL. -->
+      <button class="button" type="submit" id="submit" disabled>
         Prepare my introduction
       </button>
       <p id="form-status" role="status" tabindex="-1"></p>

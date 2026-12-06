@@ -84,6 +84,11 @@ test("intake validates, reveals business fields, and prepares an unsent draft", 
   await submit.click();
   await expect(phone).toBeFocused();
   await expect(phone).toHaveAttribute("aria-invalid", "true");
+  // The summary follows the inline errors as they clear and return.
+  await page.getByLabel("Preferred way to connect").selectOption("Email");
+  await expect(status).toHaveText("");
+  await page.getByLabel("Preferred way to connect").selectOption("Phone");
+  await expect(status).toContainText("highlighted field.");
   await phone.fill("203-555-0100");
   await expect(
     page.getByRole("textbox", { name: "Phone *", exact: true }),
@@ -97,6 +102,17 @@ test("intake validates, reveals business fields, and prepares an unsent draft", 
   await expect(
     page.getByRole("link", { name: "Open email draft" }),
   ).toHaveAttribute("href", /^mailto:madamou@afin-consulting.com/);
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("intake never submits answers in the URL", async ({ page }) => {
+    await page.goto("/contact/");
+    await expect(page.locator("#submit")).toBeDisabled();
+    await page.getByLabel("Full name").fill("Example Client");
+    await page.getByLabel("Full name").press("Enter");
+    await expect(page).toHaveURL(/\/contact\/$/);
+  });
 });
 
 test("mobile navigation opens and navigates to a dedicated page", async ({

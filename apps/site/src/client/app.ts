@@ -114,8 +114,22 @@ if (form) {
       return message !== "";
     });
 
+  // The status line counts problems only while it is showing that count, so
+  // draft and delivery messages are left alone.
+  let summarizing = false;
+  const summarize = (problems: Element[]) => {
+    if (!problems.length && !summarizing) return;
+    summarizing = problems.length > 0;
+    status.textContent = !summarizing
+      ? ""
+      : problems.length === 1
+        ? "Please check the highlighted field."
+        : `Please check the ${problems.length} highlighted fields.`;
+  };
+
   const syncSubmit = () => {
-    // Submit stays available so a person can always ask what is missing.
+    // Once the script runs, submit stays available so a person can always
+    // ask what is missing.
     submit.disabled = sending;
     submit.setAttribute("aria-busy", String(sending));
   };
@@ -126,7 +140,7 @@ if (form) {
     if (business.hidden) showProblem(business.querySelector("input")!, "");
     phone.required = preference.value === "Phone";
     get("#phone-requirement").textContent = phone.required ? "*" : "(optional)";
-    if (attempted) validate();
+    if (attempted) summarize(validate());
     syncSubmit();
   };
 
@@ -136,6 +150,7 @@ if (form) {
   form.addEventListener("reset", () => {
     attempted = false;
     controls().forEach((control) => showProblem(control, ""));
+    summarize([]);
     queueMicrotask(syncFields);
   });
   window.addEventListener("pageshow", syncFields);
@@ -157,11 +172,8 @@ if (form) {
     attempted = true;
     syncFields();
     const problems = validate();
+    summarize(problems);
     if (problems.length) {
-      status.textContent =
-        problems.length === 1
-          ? "Please check the highlighted field."
-          : `Please check the ${problems.length} highlighted fields.`;
       problems[0].focus();
       return;
     }

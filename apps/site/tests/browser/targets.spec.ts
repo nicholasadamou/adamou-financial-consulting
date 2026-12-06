@@ -28,11 +28,12 @@ type Target = {
   missing: boolean;
   label: string;
   height: number;
+  width: number;
   box: { left: number; top: number; right: number; bottom: number };
   ownsCentre: boolean;
 };
 
-// Each target must meet the minimum height and own the point at its centre,
+// Each target must meet the minimum height and width and own the point at its centre,
 // so enlarged neighbours never cover one another.
 async function measureTargets(page: Page, selectors: string[]) {
   return page.evaluate((selectors) => {
@@ -45,6 +46,7 @@ async function measureTargets(page: Page, selectors: string[]) {
             missing: true,
             label: "",
             height: 0,
+            width: 0,
             box: { left: 0, top: 0, right: 0, bottom: 0 },
             ownsCentre: false,
           },
@@ -62,6 +64,7 @@ async function measureTargets(page: Page, selectors: string[]) {
           label: element.textContent?.trim() || element.ariaLabel || "",
           // Unrounded, so a 43.6px target cannot pass as 44px.
           height: box.height,
+          width: box.width,
           // Page coordinates, so boxes measured at different scroll
           // positions can be compared.
           box: {
@@ -102,6 +105,11 @@ for (const [width, minimum] of [
         expect(target.missing, `${path} ${target.selector}`).toBe(false);
         expect(target.height, `${path} ${target.label}`).toBeGreaterThanOrEqual(
           minimum,
+        );
+        // A text link is as wide as its words, so width is held to the
+        // WCAG 2.5.8 floor at every size.
+        expect(target.width, `${path} ${target.label}`).toBeGreaterThanOrEqual(
+          24,
         );
         expect(target.ownsCentre, `${path} ${target.label}`).toBe(true);
       }
