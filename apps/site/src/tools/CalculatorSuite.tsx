@@ -222,7 +222,7 @@ export default function CalculatorSuite({ toolId }: { toolId?: string }) {
           hidden={selected !== tool.id}
         >
           <div className="tool-intro">
-            <p className="eyebrow">EXPLORE YOUR NUMBERS</p>
+            <p className="eyebrow">Explore your numbers</p>
             <h2>{tool.title}</h2>
             <p>{tool.question}</p>
             {!toolId && (

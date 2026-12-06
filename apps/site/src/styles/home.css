@@ -10,6 +10,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
+  text-transform: uppercase;
   margin-bottom: 26px;
 }
 .hero h1 {
@@ -43,6 +44,7 @@
 .audience span {
   font-size: 10px;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .audience p {
   margin: 0;
@@ -88,6 +90,7 @@
   display: block;
   font-size: 10px;
   letter-spacing: 0.12em;
+  text-transform: uppercase;
   margin-bottom: 28px;
 }
 .services h3 {
@@ -134,6 +137,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.16em;
+  text-transform: uppercase;
   padding: 20px;
 }
 .about-grid > div > p:not(.eyebrow) {
