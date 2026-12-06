@@ -86,3 +86,23 @@ test("submit locks only while the inquiry is sending", async ({ page }) => {
   await expect(submit).toBeEnabled();
   await expect(submit).toHaveAttribute("aria-busy", "false");
 });
+test("an edit while sending never hides the delivery outcome", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await completeForm(page, 422, held);
+  await expect(page.locator("#submit")).toBeDisabled();
+  const fullName = page.getByLabel("Full name");
+  await fullName.fill("");
+  await expect(fullName).toHaveAttribute("aria-invalid", "true");
+  release();
+  await expect(page.getByRole("status")).toContainText(
+    "couldn’t confirm delivery",
+  );
+  await expect(fullName).toHaveAttribute("aria-invalid", "true");
+  await fullName.fill("Example Client");
+  await expect(page.getByRole("status")).toContainText(
+    "couldn’t confirm delivery",
+  );
+});

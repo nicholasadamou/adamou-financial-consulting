@@ -114,11 +114,17 @@ if (form) {
       return message !== "";
     });
 
-  // The status line counts problems only while it is showing that count, so
-  // draft and delivery messages are left alone.
+  // A draft or delivery outcome owns the status line until the next submit;
+  // otherwise it counts problems, and clears once they are fixed.
+  let outcomeShown = false;
   let summarizing = false;
+  const announce = (message: string) => {
+    outcomeShown = true;
+    summarizing = false;
+    status.textContent = message;
+  };
   const summarize = (problems: Element[]) => {
-    if (!problems.length && !summarizing) return;
+    if (outcomeShown || (!problems.length && !summarizing)) return;
     summarizing = problems.length > 0;
     status.textContent = !summarizing
       ? ""
@@ -153,9 +159,6 @@ if (form) {
     summarize([]);
     queueMicrotask(syncFields);
   });
-  window.addEventListener("pageshow", syncFields);
-  syncFields();
-
   const goal = new URLSearchParams(location.search).get("goal");
   form
     .querySelectorAll<HTMLInputElement>('[name="goals"]')
@@ -169,6 +172,7 @@ if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending) return;
+    outcomeShown = false;
     attempted = true;
     syncFields();
     const problems = validate();
@@ -193,8 +197,9 @@ if (form) {
     // Without a provider, prepare a draft without claiming delivery.
     if (!FORMSPREE_ENDPOINT) {
       draft();
-      status.textContent =
-        "Your introduction is ready to review. It has not been sent yet.";
+      announce(
+        "Your introduction is ready to review. It has not been sent yet.",
+      );
       status.focus();
       return;
     }
@@ -202,7 +207,7 @@ if (form) {
     sending = true;
     syncSubmit();
     submit.textContent = "Sending…";
-    status.textContent = "";
+    announce("");
 
     try {
       await sendInquiry(FORMSPREE_ENDPOINT, data);
@@ -210,8 +215,9 @@ if (form) {
       form.reset();
       syncFields();
       get("#email-fallback").hidden = true;
-      status.textContent =
-        "Thank you. Your inquiry was sent to Matt. He’ll follow up using your contact details.";
+      announce(
+        "Thank you. Your inquiry was sent to Matt. He’ll follow up using your contact details.",
+      );
 
       try {
         celebrate();
@@ -219,8 +225,9 @@ if (form) {
         console.error("Confetti could not start", error);
       }
     } catch {
-      status.textContent =
-        "We couldn’t confirm delivery. Your details are still here. Try again, or use the email draft below. If you already received confirmation, avoid sending twice.";
+      announce(
+        "We couldn’t confirm delivery. Your details are still here. Try again, or use the email draft below. If you already received confirmation, avoid sending twice.",
+      );
       draft();
     } finally {
       sending = false;
@@ -229,6 +236,10 @@ if (form) {
       status.focus();
     }
   });
+
+  // Enable submit only once the handler above is in place.
+  window.addEventListener("pageshow", syncFields);
+  syncFields();
 }
 
 document.querySelector("#back-to-top")?.addEventListener("click", () => {
