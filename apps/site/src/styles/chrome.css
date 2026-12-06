@@ -28,7 +28,7 @@ html {
   min-height: 94px;
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 32px;
 }
 .logo {
   display: inline-flex;
@@ -52,7 +52,6 @@ html {
 .nav-cta {
   font-size: 13px;
   padding: 12px 20px;
-  margin-left: 10px;
 }
 .hero-photo {
   margin: 0;
@@ -68,9 +67,11 @@ html {
 .hero-photo figcaption {
   position: absolute;
   inset: auto 0 0;
-  background: linear-gradient(transparent, #153b44d9);
+  background: rgb(21 59 68 / 0.88);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: white;
-  padding: 70px 30px 30px;
+  padding: 22px 30px 24px;
 }
 .hero-photo figcaption span {
   display: block;
@@ -116,11 +117,13 @@ html {
 }
 .footer-grid nav > a,
 .footer-contact > a {
-  display: block;
+  display: flex;
+  align-items: center;
   width: fit-content;
+  min-height: 26px;
   font-size: 13px;
   text-decoration: none;
-  margin-bottom: 19px;
+  margin-bottom: 13px;
   line-height: 1.5;
 }
 .site-footer a:hover {
@@ -134,8 +137,8 @@ html {
 .social-links a {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 1px solid #68818a;
 }
 .social-links svg {
@@ -168,16 +171,14 @@ html {
 .footer-bottom span {
   margin-right: auto;
 }
-.footer-bottom a {
+.footer-bottom a,
+.footer-bottom button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   text-decoration: none;
 }
 @media (max-width: 1000px) {
-  .header-inner {
-    gap: 22px;
-  }
-  .desktop-nav {
-    gap: 22px;
-  }
   .hero-photo {
     height: 500px;
   }
@@ -189,7 +190,6 @@ html {
 @media (max-width: 900px) {
   .header-inner {
     min-height: 80px;
-    gap: 18px;
   }
   .logo img {
     width: 60px;
@@ -207,7 +207,7 @@ html {
     height: 390px;
   }
   .hero-photo figcaption {
-    padding: 60px 22px 24px;
+    padding: 18px 22px 20px;
   }
   .site-footer {
     padding-top: 48px;
@@ -278,4 +278,18 @@ html {
   padding: 10px 16px;
   cursor: pointer;
   font-size: 12px;
+}
+/* Phones need 44px touch targets; the links keep their spacing by pitch. */
+@media (max-width: 900px) {
+  .footer-grid nav > a,
+  .footer-contact > a,
+  .footer-bottom a,
+  .footer-bottom button {
+    min-height: 44px;
+    margin-bottom: 0;
+  }
+  .footer-contact .footer-cta {
+    align-items: flex-end;
+    margin-top: 12px;
+  }
 }

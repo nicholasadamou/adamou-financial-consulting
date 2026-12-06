@@ -33,6 +33,7 @@ html.overlay-open {
   cursor: pointer;
   font-size: 13px;
   min-height: 44px;
+  min-width: 44px;
 }
 kbd {
   font:
@@ -310,11 +311,16 @@ dialog::backdrop {
   .search-trigger kbd {
     display: none;
   }
-  .header-inner {
-    gap: 16px;
+  /* One gap between nav links and the controls beside them. */
+  .header-inner,
+  .desktop-nav {
+    gap: 22px;
   }
 }
 @media (max-width: 900px) {
+  .header-inner {
+    gap: 16px;
+  }
   .mobile-menu-trigger {
     display: inline-flex;
     border: 0;

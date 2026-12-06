@@ -103,6 +103,9 @@
 .services a,
 .inline-links a,
 .text-link {
+  display: inline-flex;
+  align-items: flex-end;
+  min-height: 24px;
   font-size: 14px;
   text-decoration: none;
   border-bottom: 1px solid var(--sage);
@@ -160,6 +163,7 @@
 }
 .process li {
   display: flex;
+  align-items: baseline;
   gap: 30px;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
@@ -168,8 +172,8 @@
   padding-top: 0;
 }
 .process li > span {
-  font-family: Georgia, serif;
-  font-size: 26px;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--muted);
 }
 .process h3 {
@@ -202,10 +206,23 @@
   color: white;
 }
 .direct {
-  display: block;
+  display: flex;
+  align-items: center;
   width: fit-content;
-  margin: 22px auto 0;
+  min-height: 24px;
+  margin: 18px auto 0;
   font-size: 13px;
+}
+@media (max-width: 900px) {
+  .direct {
+    min-height: 44px;
+    margin-top: 8px;
+  }
+  .services a,
+  .inline-links a,
+  .text-link {
+    min-height: 44px;
+  }
 }
 
 .skip {
