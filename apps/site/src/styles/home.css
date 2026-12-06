@@ -68,8 +68,8 @@
 .section-intro > p:last-child {
   max-width: 390px;
   justify-self: end;
+  align-self: end;
   color: var(--muted);
-  padding-top: 6px;
 }
 .services {
   display: grid;
@@ -131,7 +131,8 @@
   display: block;
   background: var(--ink);
   color: white;
-  font-size: 10px;
+  font-size: 11px;
+  font-weight: 600;
   letter-spacing: 0.16em;
   padding: 20px;
 }
@@ -144,12 +145,15 @@
   gap: 24px;
   margin-top: 28px;
 }
+.inline-links a {
+  gap: 6px;
+  line-height: 16px;
+}
 .inline-links svg,
 .social-links svg {
   width: 16px;
   height: 16px;
-  vertical-align: middle;
-  margin-right: 5px;
+  flex-shrink: 0;
 }
 .process {
   display: grid;
@@ -180,7 +184,7 @@
   font-size: 20px;
   margin-bottom: 10px;
 }
-.process p {
+.process li p {
   font-size: 15px;
   color: var(--muted);
   margin-bottom: 0;
@@ -299,13 +303,13 @@
 .chapter-copy h3 {
   margin-top: 28px;
 }
+/* A link closing a reading column matches the copy it follows. */
+.chapter-copy .text-link {
+  font-size: inherit;
+}
 .reading-cards article + article {
   border-top: 1px solid var(--line);
   padding-top: 8px;
-}
-.about-page .text-link svg {
-  width: 16px;
-  vertical-align: middle;
 }
 @media (max-width: 700px) {
   .editorial {
