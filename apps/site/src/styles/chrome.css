@@ -25,10 +25,11 @@ html {
   scroll-padding-top: 115px;
 }
 .header-inner {
+  --header-gap: 32px;
   min-height: 94px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: var(--header-gap);
 }
 .logo {
   display: inline-flex;
@@ -36,7 +37,7 @@ html {
 }
 .desktop-nav {
   display: flex;
-  gap: 32px;
+  gap: var(--header-gap);
   margin-left: auto;
   align-items: center;
 }
@@ -141,9 +142,6 @@ html {
   height: 44px;
   border: 1px solid #68818a;
 }
-.social-links svg {
-  margin: 0;
-}
 .footer-contact p {
   margin-top: 30px;
 }
@@ -189,6 +187,7 @@ html {
 }
 @media (max-width: 900px) {
   .header-inner {
+    --header-gap: 12px;
     min-height: 80px;
   }
   .logo img {
@@ -265,9 +264,6 @@ html {
 @media (max-width: 900px) {
   .logo-name {
     font-size: 9px;
-  }
-  .header-inner {
-    gap: 12px;
   }
 }
 
