@@ -19,7 +19,11 @@ const targets: Record<string, string[]> = {
     ".chapter-reverse .text-link",
   ],
   "/brand/": [".favicon-section .text-link"],
-  "/contact/": [".intake-layout aside .icon-link", ".choices label"],
+  "/contact/": [
+    ".intake-layout aside .icon-link",
+    ".choices label",
+    ".consent",
+  ],
   "/tools/monthly-budget/": [".tool-method summary", ".reset-tool"],
 };
 
@@ -106,10 +110,8 @@ for (const [width, minimum] of [
         expect(target.height, `${path} ${target.label}`).toBeGreaterThanOrEqual(
           minimum,
         );
-        // A text link is as wide as its words, so width is held to the
-        // WCAG 2.5.8 floor at every size.
         expect(target.width, `${path} ${target.label}`).toBeGreaterThanOrEqual(
-          24,
+          minimum,
         );
         expect(target.ownsCentre, `${path} ${target.label}`).toBe(true);
       }

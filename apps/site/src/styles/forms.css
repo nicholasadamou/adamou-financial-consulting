@@ -111,7 +111,9 @@ input[type="checkbox"] {
   margin: 0;
   flex-shrink: 0;
 }
+/* The label is the touch target for its checkbox. */
 .consent {
+  min-height: 24px;
   display: flex;
   align-items: flex-start;
   gap: 10px;
@@ -119,6 +121,11 @@ input[type="checkbox"] {
 }
 .consent input {
   margin-top: -1px;
+}
+@media (max-width: 900px) {
+  .consent {
+    min-height: 44px;
+  }
 }
 .field-error {
   display: block;

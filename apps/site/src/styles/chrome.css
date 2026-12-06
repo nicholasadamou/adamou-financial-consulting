@@ -281,6 +281,7 @@ html {
   .footer-bottom a,
   .footer-bottom button {
     min-height: 44px;
+    min-width: 44px;
     margin-bottom: 0;
   }
   .footer-contact .footer-cta {
