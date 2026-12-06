@@ -14,14 +14,19 @@ test.beforeAll(async () => {
     throw new AggregateError(build.logs, "Test app build failed");
   configuredApp = await build.outputs[0].text();
 });
-async function completeForm(page: Page, status: number) {
+async function completeForm(page: Page, status: number, held?: Promise<void>) {
   await page.addInitScript(() => localStorage.setItem("afin:welcomed", "1"));
   await page.route("**/_astro/SiteLayout.*.js", (route) =>
     route.fulfill({ contentType: "text/javascript", body: configuredApp }),
   );
-  await page.route("https://formspree.io/f/testonly", (route) =>
-    route.fulfill({ status, contentType: "application/json", body: "{}" }),
-  );
+  await page.route("https://formspree.io/f/testonly", async (route) => {
+    await held;
+    await route.fulfill({
+      status,
+      contentType: "application/json",
+      body: "{}",
+    });
+  });
   await page.goto("/contact/");
   await page.getByLabel("Full name").fill("Example Client");
   await page.getByLabel("Email address").fill("example@example.com");
@@ -37,7 +42,8 @@ test("confirmed delivery celebrates and clears the form", async ({ page }) => {
   await completeForm(page, 200);
   await expect(page.getByRole("status")).toContainText("Your inquiry was sent");
   await expect(page.getByLabel("Full name")).toHaveValue("");
-  await expect(page.locator("#submit")).toBeDisabled();
+  await expect(page.locator("#submit")).toBeEnabled();
+  await expect(page.locator("[aria-invalid]")).toHaveCount(0);
   await expect(page.locator("canvas")).toHaveCount(1);
 });
 test("rejected delivery preserves answers without confetti", async ({
@@ -56,4 +62,17 @@ test("reduced motion confirms success without animation", async ({ page }) => {
   await completeForm(page, 200);
   await expect(page.getByRole("status")).toContainText("Your inquiry was sent");
   await expect(page.locator("canvas")).toHaveCount(0);
+});
+test("submit locks only while the inquiry is sending", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await completeForm(page, 200, held);
+  const submit = page.locator("#submit");
+  await expect(submit).toBeDisabled();
+  await expect(submit).toHaveAttribute("aria-busy", "true");
+  await expect(submit).toHaveText("Sending…");
+  release();
+  await expect(page.getByRole("status")).toContainText("Your inquiry was sent");
+  await expect(submit).toBeEnabled();
+  await expect(submit).toHaveAttribute("aria-busy", "false");
 });

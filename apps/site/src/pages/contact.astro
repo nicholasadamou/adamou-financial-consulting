@@ -45,7 +45,7 @@ import SelectField from "../components/SelectField.astro";
       </a>
       <p class="micro">* Required fields</p>
     </aside>
-    <form id="intake">
+    <form id="intake" novalidate>
       <fieldset>
         <legend>
           <span>01</span>
@@ -212,7 +212,7 @@ import SelectField from "../components/SelectField.astro";
         </span>
       </label>
       <p id="delivery-note" class="micro"></p>
-      <button class="button" type="submit" id="submit" disabled>
+      <button class="button" type="submit" id="submit">
         Prepare my introduction
       </button>
       <p id="form-status" role="status" tabindex="-1"></p>

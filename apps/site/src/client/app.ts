@@ -54,33 +54,90 @@ if (form) {
   ) as HTMLSelectElement;
 
   let sending = false;
+  // Errors appear only after a submit attempt, then update as fields change.
+  let attempted = false;
+  const controls = () =>
+    Array.from(
+      form.querySelectorAll<
+        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+      >("input, select, textarea"),
+    ).filter((control) => control.willValidate);
+
+  const problemWith = (
+    control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+  ) => {
+    if (control instanceof HTMLInputElement && control.type === "checkbox")
+      return control.required && !control.checked
+        ? "Check this box to continue."
+        : "";
+    if (control.required && control.value.trim() === "")
+      return control instanceof HTMLSelectElement
+        ? "Choose an option."
+        : "Please fill in this field.";
+    if (control.validity.typeMismatch && control.type === "email")
+      return "Enter an email address, like name@example.com.";
+    return control.validity.valid ? "" : control.validationMessage;
+  };
+
+  const showProblem = (
+    control: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement,
+    message: string,
+  ) => {
+    const id = `${control.name}-error`;
+    let error = document.getElementById(id);
+    if (!message) {
+      error?.remove();
+      control.removeAttribute("aria-invalid");
+      control.removeAttribute("aria-describedby");
+      return;
+    }
+    if (!error) {
+      error = document.createElement("span");
+      error.id = id;
+      error.className = "field-error";
+      // Kept out of the label's name; aria-describedby still announces it.
+      error.setAttribute("aria-hidden", "true");
+      const label = control.closest("label")!;
+      (control.type === "checkbox" ? label.lastElementChild! : label).append(
+        error,
+      );
+    }
+    error.textContent = message;
+    control.setAttribute("aria-invalid", "true");
+    control.setAttribute("aria-describedby", id);
+  };
+
+  const validate = () =>
+    controls().filter((control) => {
+      const message = problemWith(control);
+      showProblem(control, message);
+      return message !== "";
+    });
+
   const syncSubmit = () => {
-    const controls = form.querySelectorAll<
-      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-    >("input, select, textarea");
-    // Inspect validity without triggering validation messages while typing.
-    const ready = Array.from(controls).every(
-      (control) =>
-        control.disabled ||
-        (control.validity.valid &&
-          (!control.required || control.value.trim() !== "")),
-    );
-    submit.disabled = sending || !ready;
+    // Submit stays available so a person can always ask what is missing.
+    submit.disabled = sending;
     submit.setAttribute("aria-busy", String(sending));
   };
 
   const syncFields = () => {
     business.hidden = clientType.value !== "My small business";
     business.querySelector("input")!.disabled = business.hidden;
+    if (business.hidden) showProblem(business.querySelector("input")!, "");
     phone.required = preference.value === "Phone";
     get("#phone-requirement").textContent = phone.required ? "*" : "(optional)";
+    if (attempted) validate();
     syncSubmit();
   };
 
   form.addEventListener("input", syncFields);
   form.addEventListener("change", syncFields);
   // Reset fires before native controls return to their default values.
-  form.addEventListener("reset", () => queueMicrotask(syncFields));
+  form.addEventListener("reset", () => {
+    attempted = false;
+    controls().forEach((control) => showProblem(control, ""));
+    queueMicrotask(syncFields);
+  });
   window.addEventListener("pageshow", syncFields);
   syncFields();
 
@@ -96,8 +153,18 @@ if (form) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
+    attempted = true;
     syncFields();
-    if (submit.disabled || !form.reportValidity()) return;
+    const problems = validate();
+    if (problems.length) {
+      status.textContent =
+        problems.length === 1
+          ? "Please check the highlighted field."
+          : `Please check the ${problems.length} highlighted fields.`;
+      problems[0].focus();
+      return;
+    }
 
     const data = new FormData(form);
     // Formspree’s hidden honeypot catches automated submissions.

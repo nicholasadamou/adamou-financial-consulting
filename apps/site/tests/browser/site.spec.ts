@@ -30,9 +30,28 @@ test("intake validates, reveals business fields, and prepares an unsent draft", 
   await page.goto("/contact/?goal=debt");
   await expect(page.getByLabel("Paying down debt")).toBeChecked();
   const submit = page.getByRole("button", { name: "Prepare my introduction" });
-  await expect(submit).toBeDisabled();
+  const status = page.getByRole("status");
+  const fullName = page.getByLabel("Full name");
+  // Submit stays enabled; trying it explains what is missing.
+  await expect(submit).toBeEnabled();
   await expect(page.locator("#email-fallback")).toBeHidden();
-  await page.getByLabel("Full name").fill("Example Client");
+  await submit.click();
+  await expect(status).toContainText("highlighted fields");
+  await expect(fullName).toBeFocused();
+  await expect(fullName).toHaveAttribute("aria-invalid", "true");
+  await expect(fullName).toHaveAccessibleDescription(
+    "Please fill in this field.",
+  );
+  await expect(page.getByLabel("I agree")).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+  const errorAudit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  expect(errorAudit.violations).toEqual([]);
+  await fullName.fill("Example Client");
+  await expect(fullName).not.toHaveAttribute("aria-invalid");
   await page.getByLabel("Email address").fill("example@example.com");
   await page.getByLabel("Preferred way to connect").selectOption("Phone");
   await expect(
@@ -45,24 +64,31 @@ test("intake validates, reveals business fields, and prepares an unsent draft", 
   await page
     .getByLabel("What would you most like to change?")
     .fill("Build a practical budget.");
-  await expect(submit).toBeDisabled();
+  await submit.click();
+  await expect(status).toContainText("highlighted field.");
+  await expect(page.getByLabel("I agree")).toBeFocused();
   await page.getByLabel("I agree").check();
-  await expect(submit).toBeEnabled();
   await page.getByLabel("Email address").fill("not-an-email");
-  await expect(submit).toBeDisabled();
+  await submit.click();
+  await expect(page.getByLabel("Email address")).toBeFocused();
+  await expect(page.getByLabel("Email address")).toHaveAccessibleDescription(
+    "Enter an email address, like name@example.com.",
+  );
   await page.getByLabel("Email address").fill("example@example.com");
-  await page.getByLabel("Full name").fill("   ");
-  await expect(submit).toBeDisabled();
-  await page.getByLabel("Full name").fill("Example Client");
+  await fullName.fill("   ");
+  await submit.click();
+  await expect(fullName).toBeFocused();
+  await fullName.fill("Example Client");
   await page.getByLabel("Preferred way to connect").selectOption("Phone");
-  await expect(submit).toBeDisabled();
-  await page
-    .getByRole("textbox", { name: "Phone *", exact: true })
-    .fill("203-555-0100");
-  await expect(submit).toBeEnabled();
-  await page.getByLabel("I agree").uncheck();
-  await expect(submit).toBeDisabled();
-  await page.getByLabel("I agree").check();
+  const phone = page.getByRole("textbox", { name: "Phone *", exact: true });
+  await submit.click();
+  await expect(phone).toBeFocused();
+  await expect(phone).toHaveAttribute("aria-invalid", "true");
+  await phone.fill("203-555-0100");
+  await expect(
+    page.getByRole("textbox", { name: "Phone *", exact: true }),
+  ).not.toHaveAttribute("aria-invalid");
+  await expect(page.locator(".field-error")).toHaveCount(0);
   await submit.click();
   await expect(page.getByRole("status")).toContainText(
     "It has not been sent yet",
