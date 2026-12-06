@@ -126,11 +126,13 @@ if (form) {
   const summarize = (problems: Element[]) => {
     if (outcomeShown || (!problems.length && !summarizing)) return;
     summarizing = problems.length > 0;
-    status.textContent = !summarizing
+    const summary = !summarizing
       ? ""
       : problems.length === 1
         ? "Please check the highlighted field."
         : `Please check the ${problems.length} highlighted fields.`;
+    // Rewriting the same text would make screen readers repeat it on every edit.
+    if (status.textContent !== summary) status.textContent = summary;
   };
 
   const syncSubmit = () => {
