@@ -12,6 +12,12 @@ for (const tool of calculators) {
       `${tool.title} calculator`,
     );
     await expect(page.locator(".calculator:visible")).toHaveCount(1);
+    // The card leaves the tool's name and question to the page heading above.
+    const card = page.locator(".calculator:visible");
+    await expect(card.getByRole("heading", { level: 2 })).toHaveText(
+      "Enter your own estimates.",
+    );
+    await expect(card).not.toContainText(tool.question);
     await expect(page.locator(".calculator input").first()).toBeEnabled();
     await expect(page.locator(".tool-result")).not.toContainText(
       "Example values are shown",

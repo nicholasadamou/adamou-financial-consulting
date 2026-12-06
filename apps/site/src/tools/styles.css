@@ -160,6 +160,15 @@
 .tool-guide article h3 {
   margin-top: 20px;
 }
+/* Numbered steps match the home page process numbers. */
+.tool-guide article > span:not(.card-icon) {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+.tool-guide article > span:not(.card-icon) + h3 {
+  margin-top: 12px;
+}
 @media (max-width: 700px) {
   .tool-controls,
   .tools-heading,

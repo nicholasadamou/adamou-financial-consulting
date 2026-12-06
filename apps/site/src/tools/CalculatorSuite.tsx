@@ -223,8 +223,9 @@ export default function CalculatorSuite({ toolId }: { toolId?: string }) {
         >
           <div className="tool-intro">
             <p className="eyebrow">Explore your numbers</p>
-            <h2>{tool.title}</h2>
-            <p>{tool.question}</p>
+            {/* A tool's own page already names it and asks its question. */}
+            <h2>{toolId ? "Enter your own estimates." : tool.title}</h2>
+            {!toolId && <p>{tool.question}</p>}
             {!toolId && (
               <a className="text-link" href={`/tools/${tool.slug}/`}>
                 Open this calculator’s guide

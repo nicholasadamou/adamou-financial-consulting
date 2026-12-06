@@ -24,9 +24,10 @@ test("search supports shortcuts, filtering, keyboard links, and focus restoratio
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/tools\/compound-growth\/$/);
-  await expect(page.locator(".calculator:visible h2")).toHaveText(
-    "Compound growth",
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Compound growth calculator",
   );
+  await expect(page.locator(".calculator:visible")).toHaveId("tool-growth");
   await page.keyboard.press("Meta+k");
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Close search" }).click();
