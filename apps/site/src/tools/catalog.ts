@@ -15,7 +15,8 @@ export const calculators: {
     guide:
       "Start with a typical month, including irregular bills divided across the year. A positive result is money still to assign; a shortfall means the listed commitments exceed take-home income. Try changing one category before changing several.",
     title: "Monthly budget",
-    question: "See what’s left after your monthly commitments.",
+    question:
+      "See what’s left each month after your spending and other commitments.",
     fields: [
       ["income", "Monthly take-home income", 4500],
       ["housing", "Housing and utilities", 1600],

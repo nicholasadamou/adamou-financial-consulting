@@ -33,6 +33,26 @@ test("search supports shortcuts, filtering, keyboard links, and focus restoratio
   await dialog.getByRole("button", { name: "Close search" }).click();
   await expect(dialog).not.toBeVisible();
 });
+// Enter opens the first match in catalog order, so description edits can
+// change where a topic query lands. These queries keep their expected tool.
+test("Enter in the Tools scope opens the tool a topic names", async ({
+  page,
+}) => {
+  for (const [query, slug] of [
+    ["debt", "debt-payoff"],
+    ["payment", "debt-payoff"],
+    ["loan", "loan-payment"],
+    ["set aside", "savings-rate"],
+  ]) {
+    await page.goto("/");
+    await page.keyboard.press("Control+k");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Tools", exact: true }).click();
+    await dialog.getByLabel("Search pages and tools").fill(query);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new RegExp(`tools/${slug}/$`));
+  }
+});
 test("new tools support currency, validation, reset, and direct links", async ({
   page,
 }) => {
