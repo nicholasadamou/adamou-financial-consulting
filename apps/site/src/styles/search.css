@@ -39,7 +39,7 @@ kbd {
   font:
     11px Arial,
     sans-serif;
-  padding: 3px 4px;
+  padding: 4px;
   border: 1px solid var(--line);
   border-radius: 4px;
 }

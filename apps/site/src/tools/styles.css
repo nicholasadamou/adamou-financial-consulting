@@ -126,7 +126,7 @@
 .tool-method summary {
   cursor: pointer;
   width: fit-content;
-  padding-block: 3px;
+  padding-block: 4px;
 }
 @media (max-width: 900px) {
   .tool-method summary {
