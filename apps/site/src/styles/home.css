@@ -25,7 +25,7 @@
   margin-top: 12px;
 }
 .micro {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-top: 16px;
 }
@@ -181,7 +181,6 @@
 }
 .process li > span {
   font-size: 15px;
-  font-weight: 600;
   color: var(--muted);
 }
 .process h3 {
@@ -265,6 +264,10 @@
 }
 .testimonial figcaption span {
   color: var(--muted);
+}
+/* Colour, not weight, separates the name from the place. */
+.testimonial figcaption strong {
+  font-weight: inherit;
 }
 
 .about-page .about-grid {

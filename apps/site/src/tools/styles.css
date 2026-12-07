@@ -164,7 +164,6 @@
 .tool-guide article > span:not(.card-icon) {
   font-family: inherit;
   font-size: 15px;
-  font-weight: 600;
 }
 .tool-guide article > span:not(.card-icon) + h3 {
   margin-top: 12px;
