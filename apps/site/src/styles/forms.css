@@ -42,8 +42,9 @@ legend {
   padding: 0 15px 0 0;
   font-size: 22px;
 }
+/* Step numbers share the form note's 14px size. */
 legend span {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted);
   margin-right: 15px;
 }
@@ -58,8 +59,8 @@ label {
   margin-bottom: 24px;
   line-height: 1.6;
 }
+/* Hints such as (optional) keep the label's size; colour sets them apart. */
 label span {
-  font-size: 11px;
   color: var(--muted);
 }
 input,
