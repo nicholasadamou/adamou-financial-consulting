@@ -1,7 +1,7 @@
 @media (min-width: 1600px) {
   .hero {
-    padding-top: 90px;
-    padding-bottom: 100px;
+    padding-top: 96px;
+    padding-bottom: 96px;
   }
 }
 @media (max-width: 1000px) {
@@ -15,18 +15,18 @@
     font-size: 52px;
   }
   .about-grid {
-    gap: 50px;
+    gap: 48px;
   }
 
   .audience > .wrap {
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
   .intake-layout {
-    gap: 40px;
+    gap: 48px;
   }
   .services article {
-    padding-inline: 22px;
+    padding-inline: 24px;
   }
   .services h3 {
     font-size: 25px;
@@ -39,9 +39,9 @@
 
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 42px;
-    padding-bottom: 40px;
-    gap: 30px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    gap: 32px;
   }
   .hero h1 {
     font-size: clamp(40px, 9.4vw, 64px);
@@ -51,20 +51,20 @@
     font-size: 16px;
   }
   .eyebrow {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
   .audience p {
     font-size: 12px;
   }
   .audience i {
-    margin: 0 7px;
+    margin: 0 8px;
   }
   .audience span {
     font-size: 9px;
   }
   .section {
-    padding-block: 60px;
+    padding-block: 64px;
   }
   .section-intro,
   .about-grid,
@@ -73,23 +73,23 @@
   .brand-mark,
   .brand-type {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 24px;
   }
   .section-intro > p:last-child {
     justify-self: start;
   }
   .services {
     grid-template-columns: 1fr;
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .services article,
   .services article:first-child {
     border: 0;
     border-top: 1px solid var(--line);
-    padding: 26px 0;
+    padding: 24px 0;
   }
   .service-number {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
   .services h3 br {
     display: none;
@@ -98,25 +98,25 @@
     max-width: none;
   }
   .about {
-    padding-block: 50px;
+    padding-block: 48px;
   }
   .portrait {
     max-width: 420px;
   }
   .about-grid,
   .process {
-    gap: 40px;
+    gap: 48px;
   }
   .cta {
-    padding-block: 55px;
+    padding-block: 48px;
   }
 
   .contact-heading {
-    padding-top: 45px;
-    padding-bottom: 30px;
+    padding-top: 48px;
+    padding-bottom: 32px;
   }
   .intake-layout {
-    padding-bottom: 50px;
+    padding-bottom: 48px;
   }
   .intake-layout aside {
     padding: 0;
@@ -125,7 +125,7 @@
     display: none;
   }
   .intake-layout aside hr {
-    margin: 18px 0;
+    margin: 16px 0;
   }
   .fields {
     grid-template-columns: 1fr;

@@ -2,7 +2,7 @@
   background: var(--ink);
   color: var(--paper);
   padding: 64px;
-  margin-block: 30px;
+  margin-block: 32px;
   border: 0;
 }
 .chapter-panel .button {
@@ -21,7 +21,7 @@
   background: #e8ede5;
   padding: 64px;
   border: 0;
-  margin-block: 30px;
+  margin-block: 32px;
 }
 .chapter-reverse > div:first-child {
   order: 2;
@@ -39,11 +39,11 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  margin-top: 35px;
+  margin-top: 32px;
 }
 .chapter-cards .reading-cards article {
   border: 1px solid var(--line);
-  padding: 28px;
+  padding: 32px;
   background: var(--white);
 }
 .chapter-cards .reading-cards article:nth-child(2) {
@@ -76,7 +76,7 @@
 }
 .chapter-checklist .chapter-copy li {
   border-bottom: 1px solid var(--line);
-  padding: 16px 0 16px 28px;
+  padding: 16px 0 16px 32px;
   position: relative;
 }
 .chapter-checklist .chapter-copy li::before {
@@ -85,14 +85,14 @@
   left: 0;
 }
 .testimonial {
-  margin-block: clamp(32px, 5vw, 50px);
+  margin-block: clamp(32px, 5vw, 48px);
   background: #e8ede5;
-  padding-inline: 40px;
+  padding-inline: 48px;
 }
 @media (max-width: 700px) {
   .chapter-panel,
   .chapter-reverse {
-    padding: 36px 24px;
+    padding: 32px 24px;
   }
   .chapter-reverse,
   .chapter-cards .reading-cards {
@@ -103,7 +103,7 @@
     order: initial;
   }
   .testimonial {
-    padding-inline: 20px;
+    padding-inline: 24px;
   }
 }
 
@@ -114,11 +114,11 @@
   gap: 48px;
 }
 .faq .eyebrow {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .faq h2 {
   font-size: clamp(32px, 3vw, 44px);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .faq-items {
   border: 1px solid var(--line);
@@ -132,8 +132,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 18px 20px;
+  gap: 24px;
+  padding: 16px 24px;
   min-height: 60px;
   list-style: none;
   cursor: pointer;
@@ -160,30 +160,30 @@
 }
 .faq details p {
   margin: 0;
-  padding: 0 20px 20px;
+  padding: 0 24px 24px;
   font-size: 15px;
   max-width: 760px;
 }
 @media (max-width: 700px) {
   .faq.section {
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding-block: 28px;
+    gap: 12px;
+    padding-block: 32px;
   }
 }
 
 .tool-spotlight {
-  padding: 72px 0;
+  padding: 64px 0;
   background: #e8ede5;
 }
 .tool-spotlight > .wrap {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  gap: 96px;
   align-items: center;
 }
 .tool-spotlight .button {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .tool-preview {
   background: var(--paper);
@@ -195,7 +195,7 @@
   padding: 0;
 }
 .tool-preview li {
-  padding: 17px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
 .tool-preview li:last-child {
@@ -209,7 +209,7 @@
 }
 .tool-preview p:not(.eyebrow) {
   font-size: 13px;
-  margin: 5px 0 0;
+  margin: 4px 0 0;
 }
 @media (max-width: 700px) {
   .tool-spotlight {
@@ -217,7 +217,7 @@
   }
   .tool-spotlight > .wrap {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
   }
   .tool-preview {
     padding: 24px;
@@ -232,7 +232,7 @@
 .icon-label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .icon-label .ui-icon {
   width: 22px;
@@ -247,13 +247,13 @@
   height: 40px;
   border: 1px solid #a7b6b3;
   border-radius: 50%;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .intake-layout aside .icon-link,
 .footer-contact .icon-link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .intake-layout aside .icon-link {
   width: fit-content;
@@ -269,17 +269,17 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: clamp(40px, 7vw, 100px);
+  gap: clamp(48px, 7vw, 96px);
 }
 .values-intro {
   max-width: 540px;
 }
 .values-intro h2 {
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 .values-principle {
   border-left: 2px solid var(--sage);
-  padding-left: 20px;
+  padding-left: 24px;
   margin-top: 32px;
   max-width: 420px;
 }
@@ -289,8 +289,8 @@
 }
 .values-list article {
   display: flex;
-  gap: 20px;
-  padding: 26px 0;
+  gap: 24px;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 .values-icon {
@@ -302,7 +302,7 @@
   background: #e8ede5;
 }
 .values-list h3 {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font:
     28px / 1.2 Georgia,
     serif;
@@ -314,10 +314,10 @@
 @media (max-width: 700px) {
   .values {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
   }
   .values-list article {
-    padding-block: 22px;
+    padding-block: 24px;
   }
   .values-list h3 {
     font-size: 25px;

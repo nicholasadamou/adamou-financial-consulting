@@ -1,12 +1,12 @@
 .tools-heading {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
-  gap: 80px;
+  gap: 96px;
   align-items: center;
 }
 .tools-heading aside {
   background: #e8ede5;
-  padding: 36px;
+  padding: 32px;
   border-left: 3px solid var(--sage);
 }
 .tools-heading aside strong {
@@ -16,7 +16,7 @@
 }
 .tools-heading aside p {
   font-size: 14px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .tools-heading aside span {
   font-size: 12px;
@@ -26,7 +26,7 @@
   grid-template-columns: minmax(0, 1fr) 340px;
   align-items: start;
   gap: 32px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 .tool-picker-label {
   display: block;
@@ -42,7 +42,7 @@
   background: var(--white);
   border: 1px solid #a7b6b3;
   border-radius: 10px;
-  padding: 18px 20px;
+  padding: 16px 24px;
   color: var(--ink);
   cursor: pointer;
 }
@@ -62,29 +62,29 @@
   display: block;
   font-size: 12px;
   color: var(--muted);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .calculator {
   border: 1px solid var(--line);
   background: var(--white);
-  padding: 40px;
+  padding: 48px;
 }
 .tool-intro h2 {
   font-size: 38px;
   margin-bottom: 16px;
 }
 .tool-intro .eyebrow {
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 .calculator form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  gap: 48px;
   margin-top: 32px;
   align-items: start;
 }
 .tool-fields label {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 .tool-fields input {
   background: var(--paper);
@@ -92,7 +92,7 @@
 .tool-result {
   background: var(--ink);
   color: var(--paper);
-  padding: 40px;
+  padding: 48px;
   position: sticky;
   top: 120px;
 }
@@ -120,7 +120,7 @@
 }
 .tool-method {
   border-top: 1px solid var(--line);
-  margin-top: 36px;
+  margin-top: 32px;
   padding-top: 24px;
 }
 .tool-method summary {
@@ -130,7 +130,8 @@
 }
 @media (max-width: 900px) {
   .tool-method summary {
-    padding-block: 13px;
+    padding-block: 12px;
+    min-height: 44px;
   }
   .reset-tool {
     min-height: 44px;
@@ -139,13 +140,13 @@
 .tool-method p {
   font-size: 14px;
   max-width: 800px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 .tool-guide .reading-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 32px;
-  margin: 36px 0;
+  margin: 32px 0;
 }
 .tool-guide article + article {
   border: 0;
@@ -158,7 +159,7 @@
   color: var(--muted);
 }
 .tool-guide article h3 {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 /* Numbered steps match the home page process numbers. */
 .tool-guide article > span:not(.card-icon) {
@@ -177,11 +178,11 @@
     gap: 24px;
   }
   .calculator {
-    padding: 24px 20px;
+    padding: 24px 24px;
   }
   .tool-result {
     position: static;
-    padding: 28px;
+    padding: 32px;
   }
   .tool-picker button {
     padding: 12px;
@@ -200,7 +201,7 @@
 }
 .currency-picker select {
   border-radius: 24px;
-  padding: 13px 38px 13px 20px;
+  padding: 12px 32px 12px 24px;
   background-position: right 18px center;
 }
 .currency-picker > span {
@@ -211,7 +212,7 @@
 
 .calculator-heading > a {
   display: inline-block;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 .calculator-guide {
   display: grid;
@@ -232,7 +233,7 @@
   display: flex;
   gap: 24px;
   justify-content: space-between;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
 }
 .calculator-guide dd {
@@ -243,13 +244,13 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 20px;
-  margin: 28px 0;
+  gap: 24px;
+  margin: 32px 0;
 }
 .tool-jump-links a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 .preparation,
 .scenario-prompt {
@@ -269,7 +270,7 @@
   display: flex;
   align-items: baseline;
   gap: 24px;
-  padding: 20px 0;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 .preparation li:first-child {
@@ -302,6 +303,26 @@
     gap: 24px;
   }
   .scenario-prompt {
-    padding: 28px;
+    padding: 32px;
+  }
+}
+/* As in the editorial sections, the copy starts on the heading's first
+   baseline rather than beside the one-line label. */
+@media (min-width: 701px) {
+  .scenario-prompt {
+    row-gap: 0;
+    align-items: baseline;
+  }
+  .scenario-prompt > :first-child {
+    display: contents;
+  }
+  .scenario-prompt > :first-child > .eyebrow {
+    grid-area: 1 / 1;
+  }
+  .scenario-prompt > :first-child > h2 {
+    grid-area: 2 / 1;
+  }
+  .scenario-prompt > :last-child {
+    grid-area: 2 / 2;
   }
 }

@@ -44,7 +44,7 @@ html {
 .desktop-nav a {
   text-decoration: none;
   font-size: 13px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid transparent;
 }
 .desktop-nav a[aria-current] {
@@ -52,7 +52,7 @@ html {
 }
 .nav-cta {
   font-size: 13px;
-  padding: 12px 20px;
+  padding: 12px 24px;
 }
 .hero-photo {
   margin: 0;
@@ -72,7 +72,7 @@ html {
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: white;
-  padding: 22px 30px 24px;
+  padding: 24px 32px 24px;
 }
 .hero-photo figcaption span {
   display: block;
@@ -89,12 +89,12 @@ html {
 .site-footer {
   background: #173d4b;
   color: #f7f4eb;
-  padding: 68px 0 26px;
+  padding: 64px 0 24px;
 }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.8fr 1.3fr;
-  gap: 44px;
+  gap: 48px;
 }
 .footer-brand img {
   filter: brightness(0) invert(1);
@@ -115,7 +115,7 @@ html {
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin: 7px 0 28px;
+  margin: 8px 0 32px;
   font-weight: 600;
 }
 .footer-grid nav > a,
@@ -126,7 +126,7 @@ html {
   min-height: 26px;
   font-size: 13px;
   text-decoration: none;
-  margin-bottom: 13px;
+  margin-bottom: 12px;
   line-height: 1.5;
 }
 .site-footer a:hover {
@@ -135,7 +135,7 @@ html {
 .social-links {
   display: flex;
   gap: 12px;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 .social-links a {
   display: grid;
@@ -145,12 +145,12 @@ html {
   border: 1px solid #68818a;
 }
 .footer-contact p {
-  margin-top: 30px;
+  margin-top: 32px;
 }
 .footer-contact .footer-cta {
   border-bottom: 1px solid #839a9f;
   padding: 0 0 8px;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 .footer-contact .footer-cta:hover,
 .footer-contact .footer-cta:focus-visible {
@@ -160,10 +160,10 @@ html {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 25px;
+  gap: 24px;
   border-top: 1px solid #496672;
-  padding-top: 25px;
-  margin-top: 52px;
+  padding-top: 24px;
+  margin-top: 48px;
   font-size: 10px;
   color: #c6d4d8;
   line-height: 1.6;
@@ -184,7 +184,7 @@ html {
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 38px 60px;
+    gap: 32px 64px;
   }
 }
 @media (max-width: 900px) {
@@ -200,20 +200,20 @@ html {
   }
   .nav-cta {
     margin-left: auto;
-    padding: 10px 13px;
+    padding: 12px 12px;
     font-size: 12px;
   }
   .hero-photo {
     height: 390px;
   }
   .hero-photo figcaption {
-    padding: 18px 22px 20px;
+    padding: 16px 24px 24px;
   }
   .site-footer {
     padding-top: 48px;
   }
   .footer-grid {
-    gap: 36px 20px;
+    gap: 32px 24px;
   }
   .footer-brand,
   .footer-contact {
@@ -222,14 +222,14 @@ html {
   .footer-brand {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 20px;
+    column-gap: 24px;
   }
   .footer-brand > a {
     grid-row: 1;
   }
   .footer-brand .footer-name {
     grid-column: 1;
-    margin: 20px 0 12px;
+    margin: 24px 0 12px;
   }
   .footer-brand > p:not(.footer-name) {
     grid-column: 1;
@@ -241,8 +241,8 @@ html {
     margin-top: 0;
   }
   .footer-bottom {
-    margin-top: 30px;
-    gap: 14px 22px;
+    margin-top: 32px;
+    gap: 16px 24px;
   }
   .footer-bottom span {
     width: 100%;
@@ -252,7 +252,7 @@ html {
 .logo {
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   text-decoration: none;
 }
 .logo-name {
@@ -272,7 +272,7 @@ html {
   color: var(--paper);
   background: transparent;
   border: 1px solid #839a9f;
-  padding: 10px 16px;
+  padding: 12px 16px;
   cursor: pointer;
   font-size: 12px;
 }

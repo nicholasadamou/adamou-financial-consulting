@@ -1,6 +1,6 @@
 .contact-heading {
-  padding-top: 75px;
-  padding-bottom: 55px;
+  padding-top: 64px;
+  padding-bottom: 48px;
 }
 .contact-heading h1 {
   font-size: clamp(44px, 5vw, 68px);
@@ -10,12 +10,13 @@
 }
 .intake-layout {
   display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 90px;
-  padding-bottom: 100px;
+  /* A sidebar-width note column leaves the form the rest of the row. */
+  grid-template-columns: 248px 1fr;
+  gap: 96px;
+  padding-bottom: 96px;
 }
 .intake-layout aside {
-  padding-top: 30px;
+  padding-top: 32px;
 }
 .intake-layout aside h2 {
   font-size: 34px;
@@ -27,7 +28,7 @@
 .intake-layout aside > a {
   display: block;
   font-size: 14px;
-  margin: 20px 0;
+  margin: 24px 0;
 }
 form {
   min-width: 0;
@@ -35,23 +36,23 @@ form {
 fieldset {
   border: 0;
   border-top: 1px solid var(--line);
-  padding: 30px 0;
+  padding: 32px 0;
   margin: 0;
 }
 legend {
-  padding: 0 15px 0 0;
+  padding: 0 16px 0 0;
   font-size: 22px;
 }
 /* Step numbers share the form note's 14px size. */
 legend span {
   font-size: 14px;
   color: var(--muted);
-  margin-right: 15px;
+  margin-right: 16px;
 }
 .fields {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0 22px;
+  gap: 0 24px;
 }
 label {
   display: block;
@@ -68,8 +69,8 @@ select,
 textarea {
   display: block;
   width: 100%;
-  padding: 13px 14px;
-  margin-top: 9px;
+  padding: 12px 16px;
+  margin-top: 8px;
   background: var(--white);
   border: 1px solid #a7b6b3;
   border-radius: 0;
@@ -93,35 +94,49 @@ fieldset > p {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 .choices label {
   display: flex;
   align-items: center;
   gap: 12px;
   border: 1px solid var(--line);
-  padding: 15px;
+  padding: 16px;
   margin: 0;
   background: var(--white);
 }
+/* Each checkbox draws a 24px box inside a 44px hit area, so it can be tapped
+   on its own as well as through its label. The negative margin keeps the
+   layout of a 24px box. */
 input[type="checkbox"] {
-  width: 24px;
-  height: 24px;
-  min-height: 24px;
-  accent-color: var(--ink);
-  margin: 0;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: -10px;
+  padding: 0;
+  border: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='10.5' y='10.5' width='23' height='23' rx='3' fill='%23fffef9' stroke='%235f7275'/%3E%3C/svg%3E")
+    center / 44px no-repeat;
   flex-shrink: 0;
+  cursor: pointer;
+}
+input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='10' y='10' width='24' height='24' rx='3' fill='%23204f60'/%3E%3Cpath d='m16 22 4 4 8-8' fill='none' stroke='%23fffef9' stroke-width='2.5'/%3E%3C/svg%3E");
+}
+input[type="checkbox"]:focus-visible {
+  outline-offset: -5px;
 }
 /* The label is the touch target for its checkbox. */
 .consent {
   min-height: 24px;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: nowrap;
 }
 .consent input {
-  margin-top: -1px;
+  margin-top: -11px;
 }
 @media (max-width: 900px) {
   .consent {
@@ -137,9 +152,9 @@ input[type="checkbox"] {
 [aria-invalid="true"] {
   border-color: #9b2c2c;
 }
-/* A ring, not an outline, so the focus outline still shows. */
-input[type="checkbox"][aria-invalid="true"] {
-  box-shadow: 0 0 0 2px #9b2c2c;
+/* A red box, not an outline, so the focus outline still shows. */
+input[type="checkbox"][aria-invalid="true"]:not(:checked) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Crect x='9' y='9' width='26' height='26' rx='4' fill='%23fffef9' stroke='%239b2c2c' stroke-width='2'/%3E%3C/svg%3E");
 }
 .honeypot {
   display: none;
@@ -150,12 +165,12 @@ input[type="checkbox"][aria-invalid="true"] {
 #form-status {
   font-size: 15px;
   line-height: 1.7;
-  margin-top: 25px;
+  margin-top: 24px;
 }
 .brand-mark {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 75px;
+  gap: 64px;
   border-top: 1px solid var(--line);
   align-items: center;
 }
@@ -164,7 +179,7 @@ input[type="checkbox"][aria-invalid="true"] {
   min-height: 320px;
   display: grid;
   place-items: center;
-  padding: 45px;
+  padding: 48px;
 }
 .brand-mark p:not(.eyebrow) {
   color: var(--muted);
@@ -178,7 +193,7 @@ input[type="checkbox"][aria-invalid="true"] {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
-  margin-top: 35px;
+  margin-top: 32px;
 }
 .swatches > div > div {
   height: 160px;
@@ -186,7 +201,7 @@ input[type="checkbox"][aria-invalid="true"] {
 }
 .swatches h3 {
   font-size: 16px;
-  margin: 18px 0 8px;
+  margin: 16px 0 8px;
 }
 .swatches code {
   font-size: 12px;
@@ -194,7 +209,7 @@ input[type="checkbox"][aria-invalid="true"] {
 .brand-type {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 90px;
+  gap: 96px;
   border-top: 1px solid var(--line);
 }
 /* Both specimens share row tracks, so labels, headings and copy line up. */
@@ -208,19 +223,19 @@ input[type="checkbox"][aria-invalid="true"] {
     grid-template-rows: subgrid;
   }
   .brand-type h3 {
-    margin-bottom: 25px;
+    margin-bottom: 24px;
   }
 }
 blockquote {
   font-family: Georgia, serif;
   font-size: 28px;
   line-height: 1.4;
-  margin: 35px 0;
+  margin: 32px 0;
 }
 
 select {
   appearance: none;
-  padding-right: 30px;
+  padding-right: 32px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23204f60'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
@@ -263,8 +278,8 @@ select {
 }
 .favicon-sizes {
   display: flex;
-  gap: 28px;
-  margin-top: 28px;
+  gap: 32px;
+  margin-top: 32px;
 }
 .favicon-sizes figure {
   margin: 0;
@@ -287,5 +302,25 @@ select {
   }
   .favicon-preview {
     padding: 24px;
+  }
+}
+/* In forced colours the drawn box would ignore the user's palette, so the
+   native control returns. Kept last so it wins over every checkbox state. */
+@media (forced-colors: active) {
+  input[type="checkbox"],
+  input[type="checkbox"]:checked,
+  input[type="checkbox"][aria-invalid="true"]:not(:checked) {
+    appearance: auto;
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+    margin: 0;
+    background: none;
+  }
+  input[type="checkbox"]:focus-visible {
+    outline-offset: 5px;
+  }
+  .consent input {
+    margin-top: -1px;
   }
 }

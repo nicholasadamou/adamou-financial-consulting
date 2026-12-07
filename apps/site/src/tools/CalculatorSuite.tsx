@@ -150,7 +150,7 @@ export default function CalculatorSuite({ toolId }: { toolId?: string }) {
     calculators.find((tool) => tool.id === selected)?.title || "Monthly budget";
 
   return (
-    <section className="wrap tool-workspace" aria-label="Financial calculators">
+    <div className="tool-workspace">
       <div className="tool-controls">
         <div className="tool-picker">
           <span className="tool-picker-label">Your calculator</span>
@@ -240,6 +240,6 @@ export default function CalculatorSuite({ toolId }: { toolId?: string }) {
           </details>
         </article>
       ))}
-    </section>
+    </div>
   );
 }

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 40px;
+  margin-bottom: 48px;
 }
 .process-overview a {
   display: flex;
@@ -30,7 +30,7 @@
 }
 .process-overview small {
   color: var(--muted);
-  margin-top: 6px;
+  margin-top: 8px;
   line-height: 1.5;
 }
 .process-overview .ui-icon {
@@ -41,8 +41,8 @@
   grid-template-columns: 0.9fr 1.1fr;
   align-items: start;
   gap: 64px;
-  padding: 48px;
-  margin-block: 24px;
+  padding: 24px;
+  margin-block: 48px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--white);
@@ -62,7 +62,7 @@
   margin-bottom: 0;
 }
 .chapter-process ul {
-  padding-left: 20px;
+  padding-left: 24px;
 }
 .chapter-process li {
   padding: 8px 0;
@@ -70,12 +70,11 @@
 @media (max-width: 900px) {
   .wrap.process-overview {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 12px;
   }
   .chapter-process.section {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding: 28px 24px;
   }
   .chapter-process h2 {
     margin-bottom: 0;

@@ -54,7 +54,12 @@ const goal =
       Private calculations in your browser. No account required.
     </p>
   </section>
-  <CalculatorSuite toolId={tool.id} client:load />
+  <section
+    class="wrap tool-workspace-section"
+    aria-label="Financial calculators"
+  >
+    <CalculatorSuite toolId={tool.id} client:load />
+  </section>
   <section
     class="wrap section preparation"
     id="prepare"
