@@ -311,7 +311,8 @@
   margin-top: 28px;
 }
 /* A link closing a reading column matches the copy it follows. */
-.chapter-copy .text-link {
+.chapter-copy .text-link,
+.tool-guide .text-link {
   font-size: inherit;
 }
 .reading-cards article + article {
@@ -322,5 +323,35 @@
   .editorial {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+}
+/* Side by side, the copy starts on the heading's first baseline rather than
+   beside the one-line label, so the two columns read as one row. */
+@media (min-width: 901px) {
+  .editorial:not(.chapter-cards, .chapter-statement) {
+    row-gap: 0;
+    align-items: baseline;
+  }
+  :where(.editorial:not(.chapter-cards, .chapter-statement)) > :first-child {
+    display: contents;
+  }
+  :where(.editorial:not(.chapter-cards, .chapter-statement))
+    > :first-child
+    > .eyebrow {
+    grid-area: 1 / 1;
+  }
+  :where(.editorial:not(.chapter-cards, .chapter-statement))
+    > :first-child
+    > h2 {
+    grid-area: 2 / 1;
+  }
+  :where(.editorial:not(.chapter-cards, .chapter-statement)) > :last-child {
+    grid-area: 2 / 2;
+  }
+  .chapter-reverse > :first-child > * {
+    grid-column: 2;
+  }
+  .chapter-reverse > :last-child {
+    grid-column: 1;
   }
 }
