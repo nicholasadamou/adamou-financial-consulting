@@ -201,7 +201,7 @@ test("agents can discover and read every page without JavaScript", async ({
       JSON.parse(html.match(/application\/ld\+json">(.*?)<\/script>/s)![1])[
         "@graph"
       ],
-    ).toHaveLength(4);
+    ).toHaveLength(path.startsWith("/tools/") && path !== "/tools/" ? 5 : 4);
   }
   expect(await (await request.get("/llms.txt")).text()).toContain(
     "Contact workflow",

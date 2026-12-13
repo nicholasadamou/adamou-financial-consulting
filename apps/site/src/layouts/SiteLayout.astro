@@ -7,7 +7,7 @@ import {
   instagramIcon,
   uiIcon,
 } from "../site/identity";
-import { metadata } from "../site/metadata";
+import { metadata, pageTitle } from "../site/metadata";
 import InquiryActivity from "../components/InquiryActivity.astro";
 import Search from "../components/Search.astro";
 import MobileNav from "../components/MobileNav.astro";
@@ -34,7 +34,7 @@ const { title, active = "", path = active } = Astro.props;
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <Fragment set:html={metadata(title, path)} />
     <meta name="theme-color" content="#204f60" />
-    <title>{title} | Afin</title>
+    <title>{pageTitle(title, path)}</title>
     <link rel="icon" href="/assets/afin-favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -144,9 +144,9 @@ const { title, active = "", path = active } = Astro.props;
           </div>
           <nav aria-label="Footer services">
             <h2>How we help</h2>
-            <a href="/contact/?goal=budget">Budgeting</a>
-            <a href="/contact/?goal=debt">Debt payoff planning</a>
-            <a href="/contact/?goal=goals">Financial goals</a>
+            <a href="/services/#budgeting">Budgeting</a>
+            <a href="/services/#debt-payoff">Debt payoff planning</a>
+            <a href="/services/#financial-goals">Financial goals</a>
             <a href="/services/">Small-business support</a>
           </nav>
           <nav aria-label="Footer company">

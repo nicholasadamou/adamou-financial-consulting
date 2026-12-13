@@ -57,7 +57,8 @@ Source is grouped by responsibility:
 | `apps/site/src/styles/`     | Shared and page styles, in explicit build order        |
 | `apps/site/src/tools/`      | Calculator definitions, formulas, behavior, and styles |
 
-`scripts/` holds build and quality checks; `apps/site/public/assets/` holds images. Public URLs stay stable; Astro fingerprints compiled CSS and JavaScript for caching.
+`scripts/` holds build and quality checks; `apps/site/public/assets/` holds images with stable public URLs.
+`apps/site/src/assets/` holds photographs that Astro resizes and converts to AVIF and WebP at build time, using `sharp`. Astro fingerprints compiled CSS and JavaScript for caching.
 
 Content pages render as HTML at build time. Only `/tools/` loads React through
 `CalculatorSuite.tsx` with `client:load`; other interactions use focused TypeScript

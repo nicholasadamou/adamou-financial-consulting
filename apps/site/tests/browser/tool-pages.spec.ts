@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { siteUrl } from "../../src/site/metadata";
 import { calculators } from "../../src/tools/catalog";
 
 for (const tool of calculators) {
@@ -28,7 +29,7 @@ for (const tool of calculators) {
     );
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `https://adamou-financial-consulting.vercel.app${path}`,
+      `${siteUrl}${path}`,
     );
     await expect(page.locator(".preparation li")).toHaveCount(3);
     await expect(page.locator(".faq details")).toHaveCount(2);
