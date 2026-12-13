@@ -15,7 +15,7 @@ client workspace. The public site includes sixteen calculators, service guides,
 and an intake form. The workspace manages client records, goals, and follow-ups
 with Supabase access controls.
 
-[Visit Afin](https://adamou-financial-consulting.vercel.app/)
+[Visit Afin](https://afin-consulting.com/)
 
 ## Getting started
 

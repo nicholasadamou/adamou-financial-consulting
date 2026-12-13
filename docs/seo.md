@@ -1,29 +1,30 @@
 # Search visibility
 
 Afin serves complete HTML with unique titles and descriptions, canonical URLs,
-a sitemap, crawlable navigation, and Organization, Person, WebSite, and page
-structured data. The tools collection lists all sixteen calculators. Homepage
+a sitemap, crawlable navigation, and Organization, Person, WebSite, page, and
+calculator breadcrumb structured data. Descriptions stay within 155 characters. The tools collection lists all sixteen calculators. Homepage
 links lead directly to individual tools. Markdown copies declare their HTML
 canonical using HTTP headers; raw `/pages/*.html` URLs redirect to public pages.
 These signals help discovery and interpretation; they do not guarantee rankings.
 
-## Domain cutover
+## Production domain
 
-The confirmed production domain is `afin-consulting.com`. It is attached to the
-Vercel project, but its DNS still points to Squarespace. Vercel currently requests
-an apex A record (`@`) of `76.76.21.21`; recheck the project’s Domains settings
-before changing DNS. Replace the existing apex website A records only when ready
-to move the site. Preserve mail-related MX and TXT records. Inventory existing
-Squarespace URLs and add relevant redirects before cutover; its public sitemap
-currently returns HTTP 401, so the old URL inventory has not been verified.
-Canonical URLs remain on the live Vercel hostname until the new domain works.
+The site is served at `afin-consulting.com`; `www` redirects to it. `vercel.json`
+permanently redirects the former production host, `adamou-financial-consulting.vercel.app`,
+to the same path on the custom domain. Preview deployments use other hostnames
+and are not redirected.
+
+To change the domain, update `siteUrl` in `apps/site/src/site/metadata.ts` together
+with the redirect and canonical Link headers in `vercel.json`. Unit tests fail if
+they disagree. Preserve mail-related MX and TXT records when editing DNS.
+
+The earlier Squarespace site’s URLs have not been inventoried. Check Search Console
+for old addresses returning 404 and add redirects for any that matter.
 
 ## Launch checklist
 
-1. Connect the chosen custom domain in Vercel, verify HTTPS, then update `siteUrl`
-   in `apps/site/src/site/metadata.ts` and the canonical Link headers in `vercel.json` together.
-   Redirect the old production hostname to the chosen domain. Update public
-   profile links and documentation after verifying the new site.
+1. After deploying, confirm the former Vercel address redirects and that page
+   source shows `afin-consulting.com` as the canonical URL.
 2. Verify ownership in [Google Search Console](https://search.google.com/search-console/).
    Submit `/sitemap.xml` and inspect the homepage, services, About Matt, and tools.
    Review indexing, search queries, impressions, and clicks as data becomes available.

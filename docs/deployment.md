@@ -3,7 +3,7 @@
 ## Vercel
 
 The public `nicholasadamou/adamou-financial-consulting` repository is connected to Vercel.
-The site is available at [adamou-financial-consulting.vercel.app](https://adamou-financial-consulting.vercel.app/). The checked-in
+The site is available at [afin-consulting.com](https://afin-consulting.com/). The checked-in
 `vercel.json` selects Astro, uses Bun, builds with `bun run build`, and serves `apps/site/dist/`.
 Node.js 24 is selected through `package.json`; Flox uses the same major version.
 Astro renders every page at build time and loads React only on the tools page.
@@ -11,7 +11,7 @@ No application server or database is required. Connect the GitHub repository
 for automatic previews and production deployments from `main`.
 
 Add `FORMSPREE_ENDPOINT` when the form is ready; see [intake setup](intake.md).
-Add a custom domain in Vercel and follow the DNS records it provides.
+See [search visibility](seo.md#production-domain) before changing the production domain.
 
 ## Web Analytics
 

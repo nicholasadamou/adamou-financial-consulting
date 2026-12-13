@@ -4,7 +4,7 @@ const mark = (
   await Bun.file("apps/site/public/assets/afin-mark.svg").text()
 ).replace("<svg ", '<svg x="64" y="48" width="92" height="40" ');
 const photograph = Buffer.from(
-  await Bun.file("apps/site/public/assets/mountain-path.jpg").arrayBuffer(),
+  await Bun.file("apps/site/src/assets/mountain-path.jpg").arrayBuffer(),
 ).toString("base64");
 const workspace = process.argv.includes("--workspace");
 const output = workspace

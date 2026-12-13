@@ -1,4 +1,6 @@
 ---
+import { Picture } from "astro:assets";
+import mountainPath from "../assets/mountain-path.jpg";
 import Services from "../components/sections/Services.astro";
 import About from "../components/sections/About.astro";
 import Approach from "../components/sections/Approach.astro";
@@ -15,19 +17,21 @@ import Layout from "../layouts/SiteLayout.astro";
         <br /> More <em>possibility.</em>
       </h1>
       <p class="lead">
-        A budget that fits your life. A plan to pay down debt.
-        <br class="desktop" /> A financial coach in your corner.
+        Personal financial coaching with Matt Adamou. A budget that fits your
+        life, a plan to pay down debt, and a coach in your corner.
       </p>
       <a class="button" href="/contact/">
         Find your next step
       </a>
     </div>
     <figure class="hero-photo">
-      <img
-        src="/assets/mountain-path.jpg"
+      <Picture
+        src={mountainPath}
+        formats={["avif", "webp"]}
+        widths={[640, 960, 1400]}
+        sizes="(max-width: 900px) max(100vw, 585px), 840px"
         alt="A winding trail leading through a green Alpine valley toward mountain peaks"
-        width="1400"
-        height="933"
+        loading="eager"
         fetchpriority="high"
       />
       <figcaption>

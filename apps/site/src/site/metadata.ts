@@ -1,28 +1,33 @@
 import { calculators } from "../tools/catalog";
 import { email, linkedin, instagram } from "./identity";
-export const siteUrl = "https://adamou-financial-consulting.vercel.app";
+export const siteUrl = "https://afin-consulting.com";
 export const descriptions: Record<string, string> = {
   ...Object.fromEntries(
     calculators.map((tool) => [
       `tools/${tool.slug}`,
-      `${tool.question} Use Afin’s free ${tool.title.toLowerCase()} calculator, review a worked example, and explore the assumptions. No account needed.`,
+      `${tool.question} Free ${tool.title.toLowerCase()} calculator with a worked example. No account needed.`,
     ]),
   ),
   "": "Personal financial coaching with Matt Adamou. Build a budget, make a debt payoff plan, and move toward your goals.",
   services:
     "Explore Afin’s personalized budgeting, debt payoff planning, and financial goal coaching for individuals, couples, and small businesses.",
   about:
-    "Meet Matt Adamou of Afin. Explore his personal approach to budgeting, debt payoff planning, and financial goal coaching for individuals, couples, and businesses.",
+    "Meet Matt Adamou, the financial coach behind Afin. He helps individuals, couples, and small businesses with budgeting, debt payoff, and financial goals.",
   approach:
     "Learn how Afin coaching starts: share your goals, connect with Matt, and agree on the next steps.",
   contact:
     "Introduce yourself to Matt Adamou. Share your financial goals, priorities, and preferred way to connect.",
   tools:
-    "Explore sixteen free financial calculators for budgets, debt payoff, savings, loan payments, compound growth, inflation, and more. Private, no account needed.",
+    "Explore sixteen free financial calculators for budgets, debt payoff, savings, loans, compound growth, inflation, and more. Private, no account needed.",
   brand:
     "Download the Afin logo and favicon. Explore Adamou Financial Consulting’s brand colors, typography, imagery, and writing style.",
   privacy: "How Afin handles inquiry information and Vercel Web Analytics.",
 };
+/** The homepage title already carries the full business name. */
+export function pageTitle(title: string, path: string) {
+  return path === "" ? title : `${title} | Afin`;
+}
+
 export function metadata(title: string, path: string) {
   if (path === "404") return '<meta name="robots" content="noindex">';
   const url = `${siteUrl}/${path ? `${path}/` : ""}`;
@@ -110,6 +115,27 @@ export function metadata(title: string, path: string) {
           : {}),
         isPartOf: { "@id": `${siteUrl}/#website` },
       },
+      ...(path.startsWith("tools/")
+        ? [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Financial tools",
+                  item: `${siteUrl}/tools/`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: title,
+                  item: url,
+                },
+              ],
+            },
+          ]
+        : []),
     ],
   };
   return /* HTML */ `
@@ -128,7 +154,7 @@ export function metadata(title: string, path: string) {
       property="og:site_name"
       content="Afin — Adamou Financial Consulting"
     />
-    <meta property="og:title" content="${title} | Afin" />
+    <meta property="og:title" content="${pageTitle(title, path)}" />
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${url}" />
     <meta property="og:image" content="${siteUrl}/assets/afin-social.png" />

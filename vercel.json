@@ -7,6 +7,19 @@
   "routes": [
     {
       "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "adamou-financial-consulting\\.vercel\\.app"
+        }
+      ],
+      "headers": {
+        "Location": "https://afin-consulting.com/$1"
+      },
+      "status": 308
+    },
+    {
+      "src": "/(.*)",
       "headers": {
         "X-Content-Type-Options": "nosniff",
         "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -30,7 +43,7 @@
     {
       "src": "/content/tools/(monthly-budget|emergency-fund|savings-goal|debt-payoff|net-worth|compound-growth|loan-payment|inflation|monthly-savings|debt-to-income|hourly-pay|recurring-costs|savings-rate|simple-interest|discount-savings|cost-per-use)\\.md",
       "headers": {
-        "Link": "<https://adamou-financial-consulting.vercel.app/tools/$1/>; rel=\"canonical\""
+        "Link": "<https://afin-consulting.com/tools/$1/>; rel=\"canonical\""
       },
       "continue": true
     },
@@ -69,14 +82,14 @@
     {
       "src": "/content/home\\.md",
       "headers": {
-        "Link": "<https://adamou-financial-consulting.vercel.app/>; rel=\"canonical\""
+        "Link": "<https://afin-consulting.com/>; rel=\"canonical\""
       },
       "continue": true
     },
     {
       "src": "/content/(services|about|approach|contact|brand|privacy|tools)\\.md",
       "headers": {
-        "Link": "<https://adamou-financial-consulting.vercel.app/$1/>; rel=\"canonical\""
+        "Link": "<https://afin-consulting.com/$1/>; rel=\"canonical\""
       },
       "continue": true
     },
